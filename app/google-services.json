@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "291663095720",
+    "project_id": "jr-finance-project",
+    "storage_bucket": "jr-finance-project.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291663095720:android:f66a3cb8973cd137369f9d",
+        "android_client_info": {
+          "package_name": "com.example.newapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1yk85SU7QEZi25vqmzUkZgirarlYF4J4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

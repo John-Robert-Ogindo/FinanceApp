@@ -1,0 +1,94 @@
+mutation CreateSeedData @auth(level: USER, insecureReason: "This mutation is safe to expose to all logged in users.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-26T12:00:00Z",
+      email: "demouser1@example.com",
+      passwordHash: "hashed_password_1"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-26T13:00:00Z",
+      email: "demouser2@example.com",
+      passwordHash: "hashed_password_2"
+    }
+  ])
+  account_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-26T14:00:00Z",
+      initialBalance: 1000.0,
+      name: "Checking Account",
+      type: "Checking"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-26T15:00:00Z",
+      initialBalance: 500.0,
+      name: "Savings Account",
+      type: "Savings"
+    }
+  ])
+  category_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      name: "Food",
+      type: "Expense"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Salary",
+      type: "Income"
+    }
+  ])
+  transaction_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440000",
+      accountId: "650e8400-e29b-41d4-a716-446655440000",
+      categoryId: "750e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      amount: -50.0,
+      createdAt: "2024-04-26T16:00:00Z",
+      date: "2024-04-26",
+      description: "Groceries",
+      type: "Expense"
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440001",
+      accountId: "650e8400-e29b-41d4-a716-446655440001",
+      categoryId: "750e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      amount: 2000.0,
+      createdAt: "2024-04-26T17:00:00Z",
+      date: "2024-04-26",
+      description: "Paycheck",
+      type: "Income"
+    }
+  ])
+  goal_insertMany(data: [
+    {
+      id: "950e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-26T18:00:00Z",
+      description: "Save for a new car",
+      name: "Car Savings",
+      status: "In Progress",
+      targetAmount: 25000.0,
+      targetDate: "2025-12-31"
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-26T19:00:00Z",
+      description: "Pay off student loans",
+      name: "Student Loan Debt",
+      status: "In Progress",
+      targetAmount: 10000.0,
+      targetDate: "2026-12-31"
+    }
+  ])
+}

@@ -1,0 +1,55 @@
+type User @table {
+  email: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  firstName: String
+  lastName: String
+}
+
+type Account @table {
+  user: User!
+  name: String!
+  type: String!
+  initialBalance: Float!
+  createdAt: Timestamp!
+  description: String
+}
+
+type Category @table {
+  user: User
+  name: String!
+  type: String!
+  iconUrl: String
+}
+
+type Transaction @table {
+  user: User!
+  account: Account!
+  category: Category!
+  amount: Float!
+  type: String!
+  date: Date!
+  description: String!
+  createdAt: Timestamp!
+  isRecurring: Boolean
+}
+
+type Budget @table {
+  user: User!
+  category: Category!
+  amount: Float!
+  startDate: Date!
+  endDate: Date!
+  createdAt: Timestamp!
+  notes: String
+}
+
+type Goal @table {
+  user: User!
+  name: String!
+  targetAmount: Float!
+  targetDate: Date!
+  createdAt: Timestamp!
+  status: String!
+  description: String
+}

@@ -1,0 +1,29 @@
+mutation CreateNewGoal($userId: UUID!, $name: String!, $description: String!, $status: String!, $targetAmount: Float!, $targetDate: Date!) @auth(level: USER) {
+  goal_insert(data: {userId: $userId, name: $name, description: $description, status: $status, targetAmount: $targetAmount, targetDate: $targetDate})
+}
+
+query GetUserTransactions($userId: UUID!) @auth(level: USER) {
+  transactions(where: {userId: {eq: $userId}}) {
+    id
+    amount
+    date
+    description
+    type
+    category {
+      name
+    }
+  }
+}
+
+mutation UpdateTransactionDescription($id: UUID!, $description: String!) @auth(level: USER) {
+  transaction_update(key: {id: $id}, data: {description: $description})
+}
+
+query ListCategories @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  categories {
+    id
+    name
+    iconUrl
+    type
+  }
+}
